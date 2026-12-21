@@ -38,10 +38,18 @@ days = 3
 [lib]
 name = "nautilus_agents"
 
+[[bin]]
+name = "nautilus-agent"
+required-features = ["cli"]
+
 [features]
 default = []
 conformance = []
 testkit = []
+# A std-only HTTP/1.1 transport for a gateway on a trusted loopback.
+http = []
+# The `nautilus-agent` command line: observe, propose a reduction, read a receipt.
+cli = ["http", "dep:pollster"]
 
 [dependencies]
 aws-lc-rs = { version = "1.20.0", default-features = false, features = [
@@ -59,6 +67,7 @@ serde_json = "1.0.157"
 serde_json_canonicalizer = "=0.4.1"
 thiserror = { version = "2.0.21", default-features = false }
 uuid = { version = "1.29.3", default-features = false, features = ["v4"] }
+pollster = { version = "1.0.3", optional = true }
 
 [dev-dependencies]
 pollster = "1.0.3"

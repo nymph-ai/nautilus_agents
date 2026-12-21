@@ -12,6 +12,9 @@ pub mod authoring;
 pub mod client;
 pub mod protocol;
 
+#[cfg(feature = "http")]
+pub mod transport;
+
 #[cfg(feature = "conformance")]
 pub mod conformance;
 

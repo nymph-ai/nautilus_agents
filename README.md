@@ -11,6 +11,12 @@ authority.
 > [!WARNING]
 > **Early alpha**: the API and protocol 1.0 may change. The crate is not ready for production use.
 
+> [!NOTE]
+> **Fork (nymph-ai):** adds a std-only HTTP/1.1 transport (`http` feature, `transport::HttpAgentClient`)
+> and the `nautilus-agent` command line (`cli` feature) for a NautilusTrader gateway on a trusted
+> loopback. The protocol is unchanged (1.0, `ReducePosition`). The node-side gateway this targets is
+> `kalshi_maker.agents` in the nymph-ai monorepo, conformance-tested against `contract/v1`.
+
 ## Scope
 
 The SDK provides:
